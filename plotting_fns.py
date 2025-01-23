@@ -25,14 +25,11 @@ class PlottingFns():
         self.SEAS = {
             'Southern Ocean': [-180,180,-90,-50],
             'Small Southern Ocean': [-180,180,-90,-60],
-            'Big Ross Sea': [140,-150,-80,-65],
             'Ross Sea': [160,-150,-80,-65],
             'Eastern Ross Sea': [160,180,-80,-65],
             'Terranova Bay': [160,170,-78,-74],
             'Ronne Polynya': [-60,-30,-80,-70],
-            'ws convective region': [-31,-9,-70,-60],
             'Weddell Sea': [-60,10,-80,-50],
-            'Weddell Sea DWF': [-50,-30,-80,-65],
             'Amundsen Sea': [-140,-100,-70,-60],
             'Bellinghausen Sea': [-100,-60,-70,-60],
             'Australian-Antarctic Basin': [70,170,-70,-50],
@@ -45,8 +42,7 @@ class PlottingFns():
             'North of 65S': [-180,180,-65,-50],
             'South of 60S': [-180,180,-90,-60],
             'Larsen B': [-62,-58,-66.1,-65.1],
-            'MR View': [-20,25,-75,-58],
-            'MRP': [0,10,-67,-62]
+            'Maud Rise Polynya': [0,10,-67,-62]
             }
 
     def sp(self,ax,da,vmax=None,vmin=None,title="",cbar=None,cbar_orientation='horizontal',cmap='Spectral_r',sea='Southern Ocean',bathy=None,extent=None,wrapped=False,land_zorder=100):
