@@ -11,7 +11,7 @@ import warnings
 #import mpl_scatter_density
 import cmocean
 
-from utils import *
+from .utils import *
 #from region import Region
 
 # from astropy.visualization import LogStretch

@@ -1,6 +1,6 @@
 import xarray as xr
 
-from utils import Utils as utls
+from .utils import Utils as utls
 
 FNAME_GEBCO = '../data/GEBCO/gebco_2021_sub_ice_n-50.0_s-90.0_w-180.0_e180.0.nc'
 

@@ -4,7 +4,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 # load pre-built data classes
-from utils import Utils as utls
+from .utils import Utils as utls
 
 # all data can be accessed at
 # https://drive.google.com/drive/folders/1vnZtue8enMPdxsyXcBxdoVPEc1BGGF6W?usp=sharing
