@@ -45,7 +45,7 @@ class PlottingFns():
             'Maud Rise Polynya': [0,10,-67,-62]
             }
 
-    def sp(self,ax,da,vmax=None,vmin=None,title="",cbar=None,cbar_orientation='horizontal',cmap='Spectral_r',sea='Southern Ocean',bathy=None,extent=None,wrapped=False,land_zorder=100):
+    def sp(self,ax,da,vmax=None,vmin=None,title="",cbar=None,cbar_orientation='horizontal',cmap='Spectral_r',sea='Southern Ocean',bathy=None,extent=None,wrapped=False,land_zorder=100,xy=False):
         """ Create a plot of Antarctica from -50N
         
         reqired inputs
@@ -85,9 +85,15 @@ class PlottingFns():
         
         def plot_(da_,vmax):
             if (vmax != None):
-                img = da_.plot(ax=ax,transform=ccrs.PlateCarree(),vmax=vmax,vmin=vmin,x='longitude',y='latitude',add_colorbar=False)
+                if xy:
+                    img = ax.pcolormesh(da_.longitude,da_.latitude,da_,transform=ccrs.PlateCarree(),vmax=vmax,vmin=vmin)
+                else:
+                    img = da_.plot(ax=ax,transform=ccrs.PlateCarree(),vmax=vmax,vmin=vmin,x='longitude',y='latitude',add_colorbar=False)
             else:
-                img = da_.plot(ax=ax,transform=ccrs.PlateCarree(),x='longitude',y='latitude',add_colorbar=False)
+                if xy:
+                    ax.pcolormesh(da_.longitude,da_.latitude,da_,transform=ccrs.PlateCarree())
+                else:
+                    img = da_.plot(ax=ax,transform=ccrs.PlateCarree(),x='longitude',y='latitude',add_colorbar=False)
             return img
 
         # assign plot to variable

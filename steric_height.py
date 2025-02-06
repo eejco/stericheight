@@ -1,4 +1,5 @@
 import xarray as xr
+import numpy as np
 
 from .utils import Utils as utls
 
@@ -8,12 +9,17 @@ class StericHeight():
     def __init__(self,                 
                  ssh_ref: str, # DOT or SLA
                  ssh: xr.DataArray, # DOT or SLA
-                 msl: xr.DataArray, # atmospheric MSL from ERA5
                  lwe: xr.DataArray, # lwe from GRACE
+                 msl: xr.DataArray=None, # atmospheric MSL from ERA5
                  use_grace_grid=False
                  ):
         
-        lwe, msl = self.crop_time(ssh,lwe,msl)
+        lwe = self.crop_time(ssh,lwe)
+
+        if msl is not None:
+            msl = self.crop_time(ssh,msl)
+        else:
+            msl = np.nan * xr.ones_like(ssh)
 
         self.ssh_ref=ssh_ref
         self.use_grace_grid=use_grace_grid
@@ -121,14 +127,13 @@ class StericHeight():
             
         return ds
         
-    def crop_time(self,a,b,c):
+    def crop_time(self,a,b):
         # trim to time of analysis as determined by 'a'
         tstart = a.time[0]
         tend = a.time[-1]
         
         b = b.sel(time=slice(tstart,tend))
-        c = c.sel(time=slice(tstart,tend))
-        return b, c
+        return b
         
     def load_gebco(self):
         """ Load GEBCO Under-Ice Bathymetry data, interpolate to sha lat and lon and save into ds """
