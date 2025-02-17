@@ -31,7 +31,9 @@ FNAME_GOCO = data_folder + 'DOT/dot_all_30bmedian_goco05c_sig3.nc'
 FNAME_EIG = data_folder + 'DOT/dot_all_30bmedian_eigen6s4v2_sig3.nc'
 
 # SLA DATA source: aviso
-FNAME_SLA = data_folder + 'AVISO/dt_antarctic_multimission_sea_level_uv_20130401_20190731.nc'
+FNAME_AVISO = data_folder + 'AVISO/dt_antarctic_multimission_sea_level_uv_20130401_20190731.nc'
+FNAME_SLA_1 = data_folder + 'sla_southern_ocean_1_deg-nc_2025-02-11_2234/sla_southern_ocean_1_deg.nc'
+FNAME_SLA_025 = data_folder + 'sla_southern_ocean_1_deg-nc_2025-02-11_2234/sla_southern_ocean_025_deg.nc'
 
 # ERA5 DATA
 # source: https://cds.climate.copernicus.eu/cdsapp#!/dataset/reanalysis-era5-single-levels-monthly-means?tab=form
@@ -156,9 +158,23 @@ class DOT():
         return fig
         
 class SLA():
+    # deg = 1 or 0.25
+    def __init__(self,deg):
+        if deg == 1:
+            fname = FNAME_SLA_1
+        elif deg == 0.25:
+            fname = FNAME_SLA_025
+        else:
+            ValueError('bad resolution')
+            exit
+
+        self.ds = xr.open_dataset(fname)
+
+    
+class AVISO():
     def __init__(self):
         
-        ds = xr.open_dataset(FNAME_SLA)
+        ds = xr.open_dataset(FNAME_AVISO)
         
         # assign coordinates
         ds=ds.assign_coords({'latitude':ds.latitude,'longitude':ds.longitude})
