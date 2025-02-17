@@ -170,6 +170,9 @@ class SLA():
 
         ds = xr.open_dataset(fname)
 
+        # timestamp is set to last day of month. set to the first for consistency
+        ds['sla'] = ds['sla'].resample(time='1MS').mean()
+
         # convert to cm
         ds['sla'] = ds.sla * 100
         ds['sla'].attrs = {'units':'cm'}
