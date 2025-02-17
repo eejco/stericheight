@@ -168,7 +168,15 @@ class SLA():
             ValueError('bad resolution')
             exit
 
-        self.ds = xr.open_dataset(fname)
+        ds = xr.open_dataset(fname)
+
+        # convert to cm
+        ds['sla'] = ds.sla * 100
+        ds['sla'].attrs = {'units':'cm'}
+        
+        # store
+        self.ds = ds
+
 
     
 class AVISO():
