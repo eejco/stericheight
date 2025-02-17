@@ -69,7 +69,9 @@ class StericHeight():
                     longitude = lwe.longitude
                 )
             
-            dot = dot.interp(latitude=coords['latitude'].values,longitude=coords['longitude'].values)
+            dot = dot.interp(latitude=coords['latitude'].values,
+                             longitude=coords['longitude'].values,
+                             time=coords['time'].values)
             
         else:
 
@@ -79,7 +81,9 @@ class StericHeight():
                 longitude = dot.longitude,
             )
 
-            lwe = lwe.interp(latitude=coords['latitude'].values,longitude=coords['longitude'].values)
+            lwe = lwe.interp(latitude=coords['latitude'].values,
+                             longitude=coords['longitude'].values,
+                             time=coords['time'].values)
             
         # create new ds for our regridded data
         ds = xr.Dataset(
