@@ -168,17 +168,20 @@ class SLA():
             ValueError('bad resolution')
             exit
 
-        ds = xr.open_dataset(fname)
+        
+        da = xr.open_dataarray(fname)
+
+        self.da_initial = da
 
         # timestamp is set to last day of month. set to the first for consistency
-        ds['sla'] = ds['sla'].resample(time='1MS').mean()
+        da = da.resample(time='1MS').mean()
 
         # convert to cm
-        ds['sla'] = ds.sla * 100
-        ds['sla'].attrs = {'units':'cm'}
+        da = da * 100
+        da.attrs = {'units':'cm'}
         
         # store
-        self.ds = ds
+        self.da = da
 
 
     
