@@ -171,6 +171,9 @@ class SLA():
         
         da = xr.open_dataarray(fname)
 
+        # flip y axs as it's descending
+        da = da.sortby('latitude')
+
         self.da_initial = da
 
         # timestamp is set to last day of month. set to the first for consistency
