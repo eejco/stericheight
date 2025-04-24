@@ -37,6 +37,8 @@ class StericHeight():
         start_date = startend[0] or ds.time[len(ds.time) % 12]
         end_date = startend[-1] or ds.time[-1]
 
+        self.ref_period = [start_date,end_date]
+
         ds_fullyear = ds.sel(time=slice(start_date,end_date))
           
         # compute anomalies
