@@ -12,7 +12,7 @@ from .utils import Utils as utls
 data_folder = '../data/'
 # GRACE DATA
 # source: http://www2.csr.utexas.edu/grace/RL06_mascons.html
-FNAME_DATA_CSR = data_folder + 'GRACE/CSR_GRACE_GRACE-FO_RL06_Mascons_all-corrections_v02.nc'
+FNAME_DATA_CSR = data_folder + 'GRACE/CSR_GRACE_GRACE-FO_RL0603_Mascons_all-corrections.nc'
 FNAME_MASK_CSR = data_folder + 'GRACE/CSR_GRACE_GRACE-FO_RL06_Mascons_v02_OceanMask.nc'
 FNAME_DATA_JPL = data_folder + 'GRACE/data/TELLUS_GRAC-GRFO_MASCON_CRI_GRID_RL06_V2/GRCTellus.JPL.200204_202205.GLO.RL06M.MSCNv02CRI.nc'
 FNAME_MASK_JPL = data_folder + 'GRACE/LAND_MASK.CRI.nc'
@@ -26,7 +26,7 @@ FNAME_IPO = data_folder + 'IPO/ipo.nc'
 
 # DOTA DATA
 # source: O. Dragomir et. al. 2021
-FNAME_EGM = data_folder + 'DOT/dot_all_30bmedian_egm08.nc'
+FNAME_EGM = data_folder + 'DOT/dot_all_30bmedian_egm2008_sig3.nc' #'DOT/dot_all_30bmedian_egm08.nc'
 FNAME_GOCO = data_folder + 'DOT/dot_all_30bmedian_goco05c_sig3.nc'
 FNAME_EIG = data_folder + 'DOT/dot_all_30bmedian_eigen6s4v2_sig3.nc'
 
@@ -48,7 +48,7 @@ FNAME_PROFILES_GRIDDED = data_folder + 'GPHA/gridded_gpha.nc'
 FNAME_GEBCO = data_folder + 'GEBCO/gebco_2021_sub_ice_n-50.0_s-90.0_w-180.0_e180.0.nc'
 
 # PROCESSED DATA
-PROCESSED_FOLDER =  data_folder + 'PROCESSED/'
+PROCESSED_FOLDER =  data_folder
 
 # Area of analysis
 LAT_MIN = -81.75 #from dota
@@ -272,6 +272,8 @@ class GRACE():
 
             # before trimming time, interpolate in time
             ds['lwe_thickness'] = ds.lwe_thickness.interpolate_na('time',limit=2)
+
+            ds.to_netcdf(fname_saved)
 
             self.ds = ds
 
