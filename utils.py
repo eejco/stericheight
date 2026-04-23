@@ -99,6 +99,18 @@ class Utils():
         df['elevation'] =  list(map(get_elev,tqdm_notebook(df.to_dict('record'))))#[get_elev(itm) for itm in df.to_dict('record')]
 
         return df
+    
+    def crop_to_extent(ds, extent):
+        if 'lat' in ds.coords:
+            lat = 'lat'
+            lon = 'lon'
+        else:
+            lat = 'latitude'
+            lon = 'longitude'
+        return ds.where((ds[lat] >= extent[2]) & 
+                        (ds[lat] <= extent[3]) &
+                        (ds[lon] >= extent[0]) &
+                        (ds[lon] <= extent[1]), drop=True)
 
 
 
