@@ -54,7 +54,7 @@ class StericHeight():
         #else:
         sha = ds.ssha - ds.eha
         ds=ds.assign(sha=sha - sha.mean('time'))#lambda x: x.ssha - x.eha)
-        ds.sha.attrs = {"description": "steric height (sh) = ssh - eha"}
+        ds.sha.attrs = {"description": "steric height (sh) = ssh - eha (cm)"}
 
         if crop:
             ds = ds.sel(time=slice(start_date,end_date))
