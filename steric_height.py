@@ -52,7 +52,7 @@ class StericHeight():
         #ds = ds.assign(sha=sha-sha.mean('time'))#lambda x: x.ssha - (x.eha - x.msla))
         #ds.sha.attrs = {"description": "steric height (sh) = ssh - (eha - msla)"}
         #else:
-        sha = ds.ssha - ds.eha
+        sha = ds.ssha - ds.eha #both have units of cm
         ds=ds.assign(sha=sha - sha.mean('time'))#lambda x: x.ssha - x.eha)
         ds.sha.attrs = {"description": "steric height (sh) = ssh - eha (cm)"}
 

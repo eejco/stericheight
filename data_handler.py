@@ -424,6 +424,8 @@ class MEOP():
         for pc in tqdm(self.profile_codes):
             if pc == 'wd15-970BAT-18':
                 print('skipping dodgy profile wd15-970BAT-18')
+            elif pc == 'ct128-700BAT-12':
+                print('skipping dodgy profile ct128-700BAT-12')
             else:
                 fname = folder(pc)+filename(pc)
                 self.store_fname = fname
@@ -823,7 +825,12 @@ class Profiles():
 
         xr.set_options(use_new_combine_kwarg_defaults=True)
 
-        dspira = xr.open_dataset(FNAME_SPIRA).swap_dims({'n_prof':'time'}).drop_vars(['mlp','asal','ctemp','rho','n_prof','dsource'])
+        dspira = xr.open_dataset(FNAME_SPIRA)
+        
+        # drop dodgy profs
+        print('dropping dodgy profs from spira...')
+        dspira = dspira.drop_sel(n_prof=[598956,598957,598958])
+        dspira = dspira.swap_dims({'n_prof':'time'}).drop_vars(['mlp','asal','ctemp','rho','n_prof','dsource'])
         dspira = utls.crop_to_extent(dspira,self.extent)
 
         meop=MEOP(extent=self.extent)

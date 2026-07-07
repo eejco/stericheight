@@ -91,47 +91,49 @@ class MEOP():
             })
         
         for pc in tqdm(self.profile_codes):
-            fname = folder(pc)+filename(pc)
-            self.store_fname = fname
-            ds = xr.open_dataset(fname)
+            print(pc)
+            if ~(pc=='ct128-700BAT-12'):
+                fname = folder(pc)+filename(pc)
+                self.store_fname = fname
+                ds = xr.open_dataset(fname)
 
-            in_area = self.is_in(ds,self.extent)
+                in_area = self.is_in(ds,self.extent)
 
-            if any(in_area):
-                for n in ds.N_PROF.where(in_area,drop=True):
-                    ds_ = ds.sel(N_PROF=int(n))
-                    t = ds_.TEMP_ADJUSTED
-                    s = ds_.PSAL_ADJUSTED
-                    p = ds_.PRES_ADJUSTED
+                if any(in_area):
+                    for n in ds.N_PROF.where(in_area,drop=True):
+                        ds_ = ds.sel(N_PROF=int(n))
+                        t = ds_.TEMP_ADJUSTED
+                        s = ds_.PSAL_ADJUSTED
+                        p = ds_.PRES_ADJUSTED
 
-                    #filter for quality
-                    qc_test = lambda qc: qc.astype(str).astype(int) == 1
-                    qc_filter = qc_test(ds_.TEMP_QC) & qc_test(ds_.PSAL_QC) & qc_test(ds_.PRES_QC)
-
-                    if np.any(qc_filter):
                         #filter for quality
-                        p = p.where(qc_filter,drop=True)
-                        t = t.where(qc_filter,drop=True)
-                        s = s.where(qc_filter,drop=True)
+                        qc_test = lambda qc: qc.astype(str).astype(int) == 1
+                        qc_filter = qc_test(ds_.TEMP_QC) & qc_test(ds_.PSAL_QC) & qc_test(ds_.PRES_QC)
 
-                        self.sample=t
-                        self.sample_ds = ds_
-                        #interpolate
-                        t = np.interp(pressure_axis,p,t,left=np.nan, right=np.nan)
-                        s = np.interp(pressure_axis,p,s,left=np.nan, right=np.nan)
+                        if np.any(qc_filter):
+                            #filter for quality
+                            p = p.where(qc_filter,drop=True)
+                            t = t.where(qc_filter,drop=True)
+                            s = s.where(qc_filter,drop=True)
 
-                        if not (np.all(np.isnan(t)) or np.all(np.isnan(s))):
-                            
-                            coords['time']['data'].append(np.datetime64(ds_.JULD.item().strftime('%Y-%m-%dT%H:%M:%S')))
-                            data_vars['profile_code']['data'].append(pc)
-                            coords['lat']['data'].append(ds_.LATITUDE.item())
-                            coords['lon']['data'].append(ds_.LONGITUDE.item())
-                            data_vars['dsource']['data'].append('MEOP-')
-                            data_vars['temp']['data'].append(t)
-                            data_vars['psal']['data'].append(s)
+                            self.sample=t
+                            self.sample_ds = ds_
+                            #interpolate
+                            t = np.interp(pressure_axis,p,t,left=np.nan, right=np.nan)
+                            s = np.interp(pressure_axis,p,s,left=np.nan, right=np.nan)
 
-                            if gph:
-                                data_vars['gph']['data'].append(calc_gpha(t,s,pressure_axis))
+                            if not (np.all(np.isnan(t)) or np.all(np.isnan(s))):
+                                
+                                coords['time']['data'].append(np.datetime64(ds_.JULD.item().strftime('%Y-%m-%dT%H:%M:%S')))
+                                data_vars['profile_code']['data'].append(pc)
+                                coords['lat']['data'].append(ds_.LATITUDE.item())
+                                coords['lon']['data'].append(ds_.LONGITUDE.item())
+                                data_vars['dsource']['data'].append('MEOP-')
+                                data_vars['temp']['data'].append(t)
+                                data_vars['psal']['data'].append(s)
+
+                                if gph:
+                                    data_vars['gph']['data'].append(calc_gpha(t,s,pressure_axis))
 
         self.ds = xr.Dataset.from_dict({
             'dims':['time','pres'],
