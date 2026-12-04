@@ -86,12 +86,12 @@ class PlottingFns():
         def plot_(da_,vmax):
             if (vmax != None):
                 if xy:
-                    img = ax.pcolormesh(da_.longitude,da_.latitude,da_,transform=ccrs.PlateCarree(),vmax=vmax,vmin=vmin)
+                    img = ax.pcolormesh(da_.longitude,da_.latitude,da_,transform=ccrs.PlateCarree(),vmax=vmax,vmin=vmin,shading='gouraud')
                 else:
                     img = da_.plot(ax=ax,transform=ccrs.PlateCarree(),vmax=vmax,vmin=vmin,x='longitude',y='latitude',add_colorbar=False)
             else:
                 if xy:
-                    ax.pcolormesh(da_.longitude,da_.latitude,da_,transform=ccrs.PlateCarree())
+                    ax.pcolormesh(da_.longitude,da_.latitude,da_,transform=ccrs.PlateCarree(),shading='grouraud')
                 else:
                     img = da_.plot(ax=ax,transform=ccrs.PlateCarree(),x='longitude',y='latitude',add_colorbar=False)
             return img
@@ -128,7 +128,7 @@ class PlottingFns():
             ax.gridlines(draw_labels=True, crs=ccrs.PlateCarree(), xlocs=[120,140,160,180,-160,-140,-120])
         else:
             ax.gridlines(draw_labels=True)
-        ax.add_feature(cartopy.feature.LAND,zorder=land_zorder, edgecolor='k')
+        ax.add_feature(cartopy.feature.LAND,_order=land_zorder, edgecolor='k')
         ax.set_title(title)
         
         if (extent[0]==-180) and (extent[1]==180):
